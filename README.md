@@ -14,6 +14,7 @@ evals, the write-up) lives in [`vlm-headcam`](https://github.com/mcfrank/vlm-hea
 |------------|------------------|--------|------|
 | **pose** | 133-kpt COCO-WholeBody pose (body+face+hands) per frame, per detected person | ✅ production (2025.2 done/running) | [pose/README.md](pose/README.md) |
 | **alignment** | Per-(utterance, frame) referential-alignment score + candidate referent noun (Gemini/Vertex) | 🚧 in progress | [alignment/README.md](alignment/README.md) |
+| **child_speech** | Per key-child-labelled transcript word: did the target child really say it? (Gemini audio judge on Vertex) | 🚧 first pass on 2026.2, validation partial | [child_speech/README.md](child_speech/README.md) |
 
 ## Release conventions
 
