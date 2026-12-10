@@ -9,8 +9,10 @@ Gemini model listen to each such word and say whether the target child said it.
 
 **Status (2026-12-09): the first full pass over 2026.2 is done (1,839,032 of 1,839,064 words
 judged, 14 of 229,896 calls failed, $3,369). It accepts 42% of words (19% under 12 months, 64%
-at 30 months and over). Nothing is in the release tree yet. Validation against human coders is
-partial (see below). Treat the labels as provisional.**
+at 30 months and over). The layer is in the release tree since 2026-12-09:
+`/ccn2b/dataset/babyview/2026.2/outputs/annotations/child_speech/` (its README is
+`README_release_2026.2.md` here). Validation against human coders is partial (see below). Treat
+the labels as provisional.**
 
 ## What it produces
 
@@ -94,8 +96,10 @@ quota is per project.
 - Audio: 2026.1's mp3 layer; for the new recordings a working copy re-extracted from the source
   videos with the pipeline's recipe (44.1 kHz stereo, 128k), because the archived copy could not
   be fetched quickly. The two differ only by encoder build (same length; sample correlation 0.9999).
-- Outputs will go to `/ccn2b/dataset/babyview/2026.2/outputs/annotations/child_speech/` with a
-  README and MANIFEST entries, per `docs/gemini-annotation.md` section 5.
+- Outputs are in `/ccn2b/dataset/babyview/2026.2/outputs/annotations/child_speech/`
+  (`child_speech_2026.2.parquet`, usage, `raw/` checkpoints and frames, README; 26 MANIFEST
+  rows), per `docs/gemini-annotation.md` section 5. 2026.2 has no transcript layer in the tree
+  yet, so the layer's README names the two working transcript tables it joins to, with md5s.
 
 ## Human-subjects note
 
