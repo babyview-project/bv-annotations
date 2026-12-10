@@ -11,8 +11,8 @@ Gemini model listen to each such word and say whether the target child said it.
 judged, 14 of 229,896 calls failed, $3,369). It accepts 42% of words (19% under 12 months, 64%
 at 30 months and over). The layer is in the release tree since 2026-12-09:
 `/ccn2b/dataset/babyview/2026.2/outputs/annotations/child_speech/` (its README is
-`README_release_2026.2.md` here). Validation against human coders is partial (see below). Treat
-the labels as provisional.**
+`README_release_2026.2.md` here). Checked against a human coder on 2026-12-10: the labels hold
+up at 18 months and over and are not validated below that (see below).**
 
 ## What it produces
 
@@ -45,18 +45,28 @@ probability.
 - **Speed:** one process stops gaining past about 64 parallel calls; four processes of 48 gave
   about 10,000 words per minute with no rate-limit errors (2026-12-09).
 
-## How well it works (so far)
+## How well it works (updated 2026-12-10)
 
 From `mcfrank/tolerance-principle`, `docs/babyview/README.md` and `AUDIT.md`, where the sampling,
 coding rules and scripts are. Truth is a human coder listening to the same word with 5 s of
 context; a "target-child word" is the target child saying that word or a recognisable form of it.
 
-- **18 months and up:** on 45 unselected clips from one coder, 33% of key-child-labelled words
-  are target-child words. The judge's F1 is 0.75 to 0.87 over four runs (precision 0.71-0.87,
-  recall 0.80-0.87); accepting everything gives F1 0.50.
-- **Under 18 months: not solved.** Among words the judge accepts, 58-68% are target-child words.
-- **Two human coders** agree on 92% of 78 clips (kappa 0.84); one coder scored against the other
-  has F1 0.91, which is the ceiling for these numbers.
+The first coder's full batch (377 clips, 40 windows; 23 children, 2026.1 recordings) was scored
+against the released layer on 2026-12-10. Intervals are 95%, resampling children.
+
+- **18 months and up:** on 229 unselected clips (22 children), 47% of key-child-labelled words
+  are target-child words. The layer's precision is 87% [79%, 93%], recall 80% [72%, 87%], F1
+  83%; accepting everything gives F1 64%. In homes with siblings precision is 79%, in
+  single-child homes 93%.
+- **12-18 months: not solved.** Among 137 words the judge accepts, 55% [43%, 66%] are
+  target-child words (77% in single-child homes, 39% with siblings), and two coders agree on
+  only 67% of such clips (kappa 0.29).
+- **Recall against what the child said (18 months and up):** of 80 words a coder heard the target
+  child say in 40 ten-second windows, 81% are in the transcript, 70% are also labelled as the
+  key child, and 51% [28%, 69%] are also accepted by the layer.
+- **Two human coders** agree with kappa 0.86 at 18 months and up (45 clips) and 0.84 on 78
+  earlier clips; one coder scored against the other has F1 0.82 to 0.91, which is the ceiling
+  for these numbers.
 - **The judge is not deterministic.** The same request sent twice gives the same accept/reject
   decision for about 94% of words; across small changes of set-up (words per call, context
   length) about 90%. In the full pass, 2,400 words that had been judged before in other groups
@@ -64,8 +74,8 @@ context; a "target-child word" is the target child saying that word or a recogni
   are unstable; it has not been run.
 - **It does not reliably hear other children.** Asked directly whether another child is audible,
   it finds 3 or 4 of 10 clips where a coder heard one.
-- The first coder's full batch (377 clips, 40 windows for recall) is not in yet. No recall
-  estimate exists for speech the transcript missed or gave to someone else.
+- No human has coded a word from the recordings new in 2026.2, from children without CDIs, or
+  from under 12 months.
 
 ## Running it
 

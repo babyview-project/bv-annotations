@@ -5,8 +5,9 @@
 
 Per **transcript word labelled `KCHI`** (the child wearing the camera): a model listened to the
 word and judged whether the target child said it. Use it to filter child speech before counting
-the child's words. **Provisional: these are a model's decisions, checked against human coders on
-75 clips so far.**
+the child's words. **These are a model's decisions. A human coder has checked them on 377 clips
+and 40 windows: they hold up at 18 months and over, and are not validated below 18 months (see
+"Reliability and validation").**
 
 ## Files
 - `child_speech_2026.2.parquet` — the one to use. 1,839,064 rows, one per word; 1,839,032 judged
@@ -65,24 +66,42 @@ Accepted share by age in months: under 12, 19%; 12-18, 24%; 18-22, 30%; 22-26, 3
 18 months and over, 6% to 65% (median 37%). Of all judged words the model hears the target child
 but not that word in 32%, an adult in 19%, another child in 5%, media in 1%, nothing in 0.3%.
 
-## Reliability and validation
+## Reliability and validation (updated 2026-12-10)
+Truth is a human coder listening to each word with 5 s of context, blind to age and to the model.
+A word is "true" if the coder hears the target child say that word or a recognisable form of it.
+The coded sample is from the `2026.1` part: 23 children, words chosen at random among those
+labelled `KCHI`. Intervals are 95%, resampling children.
+- **18 months and over: validated.** On 229 words (22 children), 87% [79%, 93%] of accepted
+  words are true and 80% [72%, 87%] of true words are accepted: F1 83%, against 64% for keeping
+  every `KCHI` word. Of all `KCHI` words there, 47% [36%, 57%] are true. Precision by age:
+  76% (18-22 months), 95% (22-26), 88% (26-30), 87% (30 and over). A higher cut-off buys
+  little: at 90, 93% of kept words are true and 69% of true words are kept (22 months and over).
+- **12-18 months: not validated.** 55% [43%, 66%] of 137 accepted words are true: 77% in
+  single-child homes, 39% in homes with siblings. The score does not sort them further, two
+  coders agree on only 67% of 30 such clips (kappa 0.29), and rejected words were not coded.
+- **Under 12 months: no human codes.**
+- **Recall against what the child said, 18 months and over:** of 80 words a coder heard the
+  target child say in 40 ten-second windows, 81% are in the transcript, 70% [50%, 85%] are also
+  labelled `KCHI`, and 51% [28%, 69%] are also accepted here. About half of the child's words
+  are lost by the end, most of them before this layer.
+- **Two human coders** agree with kappa 0.86 at 18 months and over (45 clips). On the same 42
+  clips the model's F1 is 82% against one coder and 90% against the other.
 - **Repeatability:** 2,400 words judged again in other groups of eight got the same decision 92%
   of the time (kappa 0.81). There is no second full pass.
-- **Against a human coder, 18 months and over:** precision 0.87, recall 0.87 on 45 unselected
-  clips (18 children); F1 0.75-0.87 over four runs of the model. Two human coders agree with
-  kappa 0.84.
-- **Under 18 months: not validated.** 60% of accepted words were true on 30 clips.
-- No human has coded a word from the `new` part.
+- **Not covered:** the `new` part, the 28 children without CDIs, and words over 3 s. One coder
+  for most clips.
 
 ## Known biases
 - **It under-counts other children**: it found 3 or 4 of 10 clips where a coder heard another
   child. In homes with siblings some accepted words, and some "target child, not that word"
-  words, are another child. The `speaker` column is the model's impression, not a measurement.
+  words, are another child. At 18 months and over, 79% of accepted words are true in homes
+  with siblings, against 93% in single-child homes. The `speaker` column is the model's
+  impression, not a measurement.
 - Accepting a word means the model heard the child say it, not that the parent would report it:
   accepted tokens may include imitations of a word an adult just said (imitation is not coded).
 
 ## More
 Sampling, coding rules, scripts and all numbers: `mcfrank/tolerance-principle`,
-`docs/babyview/README.md` (sections "Full judge pass over 2026.2") and `AUDIT.md`.
-Summary script: `41_full_pass_summary.py`; this folder was written by
-`43_land_child_speech_2026_2.py`.
+`docs/babyview/README.md` (sections "Full judge pass over 2026.2" and "Batch 4 scored") and
+`AUDIT.md`. Summary script: `41_full_pass_summary.py`; validation: `44_batch4_score.py`; this
+folder was written by `43_land_child_speech_2026_2.py`.
