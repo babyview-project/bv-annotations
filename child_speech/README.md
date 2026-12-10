@@ -7,8 +7,10 @@ wearing the camera) are wrong in three ways: the sound is babble or noise writte
 speaker is someone else (an adult or another child), or nothing was said there. This layer has a
 Gemini model listen to each such word and say whether the target child said it.
 
-**Status (2026-12-09): first full pass over 2026.2 is running; nothing is in the release tree
-yet. Validation against human coders is partial (see below). Treat the labels as provisional.**
+**Status (2026-12-09): the first full pass over 2026.2 is done (1,839,032 of 1,839,064 words
+judged, 14 of 229,896 calls failed, $3,369). It accepts 42% of words (19% under 12 months, 64%
+at 30 months and over). Nothing is in the release tree yet. Validation against human coders is
+partial (see below). Treat the labels as provisional.**
 
 ## What it produces
 
@@ -55,7 +57,9 @@ context; a "target-child word" is the target child saying that word or a recogni
   has F1 0.91, which is the ceiling for these numbers.
 - **The judge is not deterministic.** The same request sent twice gives the same accept/reject
   decision for about 94% of words; across small changes of set-up (words per call, context
-  length) about 90%. A second pass would show which words are unstable; it has not been run.
+  length) about 90%. In the full pass, 2,400 words that had been judged before in other groups
+  of 8 got the same decision 92% of the time (kappa 0.81). A second pass would show which words
+  are unstable; it has not been run.
 - **It does not reliably hear other children.** Asked directly whether another child is audible,
   it finds 3 or 4 of 10 clips where a coder heard one.
 - The first coder's full batch (377 clips, 40 windows for recall) is not in yet. No recall
